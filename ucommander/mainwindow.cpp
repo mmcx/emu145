@@ -77,7 +77,7 @@ MainWindow::MainWindow(QWidget *parent) :
     connect(ui->convBtn,SIGNAL(clicked()),this,SLOT(OnConv()));
     ucomm.raw=0;
     QString str;
-    str.sprintf("0x%7.7X",ucomm.raw);
+    str = QString::asprintf("0x%7.7X",ucomm.raw);
     ui->opcodeOut->setText(str);
 }
 
@@ -128,7 +128,7 @@ void MainWindow::OnConv()
     romc.raw=0;
 
     line=ui->opcodeIn->text();
-    memcpy(stri,line.toAscii(),line.length()+1);
+    memcpy(stri,line.toLatin1(),line.length()+1);
     for(i=0;i<line.length();i++)
     {
 
@@ -197,7 +197,7 @@ void MainWindow::OnClear()
     ui->l_carsel->setChecked(false);
     ucomm.raw=0;
     QString str;
-    str.sprintf("0x%7.7X",ucomm.raw);
+    str = QString::asprintf("0x%7.7X",ucomm.raw);
     ui->opcodeOut->setText(str);
     QClipboard *cb = QApplication::clipboard();
     cb->setText(str);
@@ -342,7 +342,7 @@ void MainWindow::disassm()
     {
         if(tmp.count())
             tmp+="|";
-        tmp+=QString().sprintf("0x%1.1X",alpha_val&0xf);
+        tmp+=QString::asprintf("0x%1.1X",alpha_val&0xf);
     }
 
     if(ucomm.bits.b_1|ucomm.bits.b_6|ucomm.bits.b_ns|ucomm.bits.b_s|ucomm.bits.b_s1)
@@ -382,7 +382,7 @@ void MainWindow::disassm()
     {
         if(tmp.count())
             tmp+="|";
-        tmp+=QString().sprintf("0x%1.1X",beta_val);
+        tmp+=QString::asprintf("0x%1.1X",beta_val);
     }
 
     if(tmp.count())
@@ -436,7 +436,7 @@ void MainWindow::disassm()
     }
     tmp="";
     if(combined_numeric)
-        cmd=QString().sprintf("0x%1.1X",combined_val&0xf);
+        cmd=QString::asprintf("0x%1.1X",combined_val&0xf);
     if(cmd.count())
         cmd="sum="+cmd+"; ";
 
@@ -511,7 +511,7 @@ void MainWindow::disassm()
 
     ui->adderSym->setText(cmd);
 
-    tmp.sprintf("0x%7.7X, ",ucomm.raw);
+    tmp = QString::asprintf("0x%7.7X, ",ucomm.raw);
     ui->opcodeOut->setText(tmp);
     tmp+="//"+cmd;
 

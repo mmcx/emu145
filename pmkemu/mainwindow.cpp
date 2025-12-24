@@ -202,21 +202,21 @@ void MainWindow::OnTimer()
 
 #if 0
     //updatedisp();
-    ui->ik1302_d->setText(QString().sprintf("d=%d %d   ",ik1302->dcount,dcycle));
-    ui->ik1302_e->setText(QString().sprintf("e=%d   ",ik1302->ecount));
-    ui->ik1302_i->setText(QString().sprintf("i=%d   ",ik1302->icount));
-    ui->ik1302_sy->setText(QString().sprintf("sync= %s  ",sync?"T":" "));
-    ui->ic1302_cp->setText(QString().sprintf("pc=%2.2X    ",ik1302->cptr));
+    ui->ik1302_d->setText(QString::asprintf("d=%d %d   ",ik1302->dcount,dcycle));
+    ui->ik1302_e->setText(QString::asprintf("e=%d   ",ik1302->ecount));
+    ui->ik1302_i->setText(QString::asprintf("i=%d   ",ik1302->icount));
+    ui->ik1302_sy->setText(QString::asprintf("sync= %s  ",sync?"T":" "));
+    ui->ic1302_cp->setText(QString::asprintf("pc=%2.2X    ",ik1302->cptr));
 
-    ui->ik1303_d->setText(QString().sprintf("d=%d   ",ik1303->dcount));
-    ui->ik1303_e->setText(QString().sprintf("e=%d   ",ik1303->ecount));
-    ui->ik1303_i->setText(QString().sprintf("i=%d   ",ik1303->icount));
-    ui->ic1303_cp->setText(QString().sprintf("pc=%2.2X    ",ik1303->cptr));
+    ui->ik1303_d->setText(QString::asprintf("d=%d   ",ik1303->dcount));
+    ui->ik1303_e->setText(QString::asprintf("e=%d   ",ik1303->ecount));
+    ui->ik1303_i->setText(QString::asprintf("i=%d   ",ik1303->icount));
+    ui->ic1303_cp->setText(QString::asprintf("pc=%2.2X    ",ik1303->cptr));
 
 
-    ui->ik1306_d->setText(QString().sprintf("d=%d   ",ik1306->dcount+1));
-    ui->ik1306_e->setText(QString().sprintf("e=%d   ",ik1306->ecount+1));
-    ui->ik1306_i->setText(QString().sprintf("i=%d   ",ik1306->icount));
+    ui->ik1306_d->setText(QString::asprintf("d=%d   ",ik1306->dcount+1));
+    ui->ik1306_e->setText(QString::asprintf("e=%d   ",ik1306->ecount+1));
+    ui->ik1306_i->setText(QString::asprintf("i=%d   ",ik1306->icount));
 #endif
 
 }
@@ -251,7 +251,7 @@ void MainWindow::on_keypad_clicked()
             btnpressed=(i/10)+1;
             btnpressed<<=8;
             btnpressed|=i%10;
-            ui->ik1302_d->setText(QString().sprintf("d=%x  ",btnpressed));
+            ui->ik1302_d->setText(QString::asprintf("d=%x  ",btnpressed));
             emit keypad(btnpressed);
             return;
         }
